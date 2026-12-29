@@ -8,7 +8,7 @@ if %errorlevel% neq 0 (
     echo [INFO] Requesting Administrator privileges for full hardware diagnostics...
     powershell -NoProfile -ExecutionPolicy Bypass -Command "Start-Process -FilePath $env:SELF_BAT -Verb RunAs"
     if %errorlevel% neq 0 (
-        echo [WARN] Running without Administrator rights (some SMART/BIOS details may be limited).
+        echo [WARN] Running without Administrator rights. Some SMART or BIOS details may be limited.
         powershell -NoProfile -ExecutionPolicy Bypass -Command "$raw = [System.IO.File]::ReadAllText($env:SELF_BAT, [System.Text.Encoding]::ASCII); $parts = [regex]::Split($raw, '(?m)^#__PS_START__\r?$'); if ($parts.Length -lt 2) { Write-Host '[ERROR] Marker not found.'; pause; exit 1 }; Invoke-Expression $parts[1]"
         exit /b
     )
